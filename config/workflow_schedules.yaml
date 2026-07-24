@@ -1,0 +1,44 @@
+# Workflow schedules configuration
+
+schedules:
+  daily_documentation:
+    name: "Daily Documentation Merge"
+    schedule: "0 18 * * *"  # Every day at 6 PM
+    source_dir: "${WORKSPACE}/docs"
+    output_dir: "${WORKSPACE}/merged/daily"
+    preset: "documentation"
+    cleanup_after: true
+    notify_on_complete: true
+    
+  weekly_code_backup:
+    name: "Weekly Code Backup"
+    schedule: "0 0 * * 0"  # Every Sunday at midnight
+    source_dir: "${WORKSPACE}/src"
+    output_dir: "${WORKSPACE}/backup/weekly"
+    preset: "source_code"
+    compress_output: true
+    retain_copies: 4
+    
+  hourly_data_sync:
+    name: "Hourly Data Sync"
+    schedule: "0 * * * *"  # Every hour
+    source_dir: "${WORKSPACE}/data"
+    output_dir: "${WORKSPACE}/sync"
+    preset: "data_files"
+    validate_data: true
+    error_threshold: 0.1
+
+global_settings:
+  timezone: "UTC"
+  error_notification:
+    email: "admin@example.com"
+    slack_webhook: "${SLACK_WEBHOOK_URL}"
+  logging:
+    level: "INFO"
+    file: "workflow_logs.txt"
+    max_size: 10485760  # 10MB
+    backup_count: 5
+  execution:
+    timeout: 3600  # 1 hour
+    max_retries: 3
+    retry_delay: 300  # 5 minutes

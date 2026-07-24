@@ -1,0 +1,47 @@
+# Merge presets configuration
+
+presets:
+  documentation:
+    name: "Documentation Merger"
+    description: "Merges documentation files with proper formatting"
+    file_types: [".md", ".txt", ".rst"]
+    header_template: |
+      # {group_name} Documentation
+      *Generated on: {date}*
+      *Files merged: {file_count}*
+      ---
+    separator: "\n\n---\n\n"
+    file_header: "## {filename}\n\n"
+    sort_by: "modified_date"
+    
+  source_code:
+    name: "Code Merger"
+    description: "Merges source code files with proper annotation"
+    file_types: [".py", ".java", ".js", ".cpp"]
+    header_template: |
+      /*
+       * Combined Source Code: {group_name}
+       * Generated: {date}
+       * Files: {file_count}
+       */
+    separator: "\n\n// ===== {filename} =====\n\n"
+    preserve_comments: true
+    sort_by: "filename"
+    
+  data_files:
+    name: "Data Merger"
+    description: "Merges data files intelligently"
+    file_types: [".json", ".yaml", ".csv"]
+    merge_strategy: "smart_combine"
+    validate_output: true
+    backup: true
+
+global_settings:
+  encoding: "utf-8"
+  backup_files: true
+  error_handling: "skip"
+  max_file_size: 10485760  # 10MB
+  ignored_patterns:
+    - ".*\.bak$"
+    - ".*\.tmp$"
+    - "~.*"

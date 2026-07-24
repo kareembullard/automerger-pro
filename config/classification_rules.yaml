@@ -1,0 +1,41 @@
+# Default classification rules for AutoMerger Pro
+
+# Content-based rules
+content_patterns:
+  code:
+    - pattern: "^(class|def|import|from|package|public|private)"
+    - extensions: [".py", ".java", ".js", ".cpp"]
+    - score: 0.8
+  documentation:
+    - pattern: "^(#|//|\*|/\*|\<\!--|{-)"
+    - extensions: [".md", ".txt", ".rst"]
+    - score: 0.7
+  data:
+    - pattern: "^({|\[|\"|\d+|#\s*[A-Za-z]+:)"
+    - extensions: [".json", ".yaml", ".csv"]
+    - score: 0.9
+
+# Filename patterns
+filename_patterns:
+  - pattern: "^(\d{4})-(\d{2})-(\d{2})"
+    type: "date"
+    format: "%Y-%m-%d"
+  - pattern: "^v\d+\.\d+\.\d+"
+    type: "version"
+  - pattern: "_FINAL$"
+    type: "final_version"
+
+# Merge strategies
+merge_strategies:
+  - name: "chronological"
+    priority: 1
+    conditions:
+      - has_date_pattern: true
+  - name: "version_based"
+    priority: 2
+    conditions:
+      - has_version_pattern: true
+  - name: "content_type"
+    priority: 3
+    conditions:
+      - content_score_threshold: 0.7

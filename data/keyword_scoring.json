@@ -1,0 +1,44 @@
+{
+    "content_indicators": {
+        "code": {
+            "keywords": ["class", "function", "def", "import", "return"],
+            "weight": 0.8,
+            "file_extensions": [".py", ".java", ".js", ".cpp"]
+        },
+        "documentation": {
+            "keywords": ["#", "//", "/*", "'''", "\"\"\"", "README"],
+            "weight": 0.7,
+            "file_extensions": [".md", ".txt", ".rst"]
+        },
+        "data": {
+            "keywords": ["{", "[", "\":", ",", "key:"],
+            "weight": 0.9,
+            "file_extensions": [".json", ".yaml", ".csv"]
+        }
+    },
+    "filename_patterns": {
+        "date_based": {
+            "regex": "\\d{4}-\\d{2}-\\d{2}",
+            "weight": 0.9
+        },
+        "version_based": {
+            "regex": "v\\d+\\.\\d+\\.\\d+",
+            "weight": 0.8
+        },
+        "sequence_based": {
+            "regex": "part\\d+|chapter\\d+",
+            "weight": 0.7
+        }
+    },
+    "content_weights": {
+        "header_presence": 0.3,
+        "structured_content": 0.4,
+        "consistent_formatting": 0.2,
+        "metadata_presence": 0.1
+    },
+    "threshold_values": {
+        "high_confidence": 0.8,
+        "medium_confidence": 0.6,
+        "low_confidence": 0.4
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "common_prefixes": {
+        "doc": ["documentation", "docs", "manual"],
+        "src": ["source", "src", "lib"],
+        "test": ["test", "spec", "tests"],
+        "data": ["data", "dataset", "records"],
+        "config": ["config", "settings", "conf"],
+        "temp": ["temp", "tmp", "temporary"],
+        "backup": ["backup", "bak", "archive"],
+        "draft": ["draft", "wip", "progress"],
+        "final": ["final", "release", "production"],
+        "old": ["old", "deprecated", "legacy"]
+    },
+    "prefix_weights": {
+        "final": 1.0,
+        "release": 0.9,
+        "production": 0.8,
+        "draft": 0.3,
+        "wip": 0.2,
+        "temp": 0.1
+    },
+    "date_formats": [
+        "%Y%m%d",
+        "%Y-%m-%d",
+        "%y%m%d",
+        "%b%d%Y",
+        "%d%b%Y"
+    ],
+    "version_patterns": [
+        "v\\d+\\.\\d+\\.\\d+",
+        "\\d+\\.\\d+\\.\\d+",
+        "r\\d+",
+        "rev\\d+"
+    ]
+}
